@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>48 Palmer Street · Arlington, MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF7;
+    --ink: #1A1714;
+    --ink-soft: #3D3830;
+    --muted: #8A8278;
+    --accent: #8B6F47;
+    --accent-light: #C4A882;
+    --accent-pale: #EDE3D6;
+    --border: rgba(26,23,20,0.1);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, #2C4A3E 0%, #1A2E28 35%, #0D1F1A 70%, #0A150F 100%);
+    z-index: 1;
+  }
+
+  .hero-image .street-art {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* Illustrated house SVG scene */
+  .hero-image svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 72px;
+    position: relative;
+    background: var(--warm-white);
+  }
+
+  .hero-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .badge::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-address {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .hero-address em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-city {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 40px;
+    letter-spacing: .02em;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 20px 16px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    transition: background .2s;
+  }
+
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: var(--accent-pale); }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all .25s;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all .25s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(247,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+
+  .nav-logo span { color: var(--accent); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-contact {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: .04em;
+    border: 1px solid var(--accent);
+    padding: 8px 18px;
+    transition: all .2s;
+  }
+
+  .nav-contact:hover { background: var(--accent); color: white; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 0; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--accent-light);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── ABOUT / DETAILS ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+
+  .features-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+  }
+
+  .features-list li {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .features-list li::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .details-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .detail-row:last-child { border-bottom: none; }
+
+  .detail-label {
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  .detail-value {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* ── NEIGHBORHOOD ── */
+  .neighborhood { background: var(--ink); color: var(--cream); }
+
+  .neighborhood .section-label { color: var(--accent-light); }
+  .neighborhood .section-label::after { background: var(--accent); }
+  .neighborhood .section-title { color: var(--warm-white); }
+
+  .neighborhood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .neighborhood-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 36px 32px;
+    transition: background .25s;
+  }
+
+  .neighborhood-card:hover { background: rgba(255,255,255,.08); }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(196,168,130,.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--warm-white);
+    margin-bottom: 10px;
+  }
+
+  .card-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(247,243,238,.55);
+    line-height: 1.7;
+  }
+
+  /* ── SCHOOLS ── */
+  .schools-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .school-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+
+  .school-card:hover { border-color: var(--accent-light); }
+
+  .school-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .school-type {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .school-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .school-dist {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── DEVELOPMENT NOTE ── */
+  .dev-note {
+    background: var(--accent-pale);
+    border-left: 4px solid var(--accent);
+    padding: 32px 40px;
+    margin: 56px 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .dev-note-icon {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .dev-note-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .dev-note-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  /* ── AGENT ── */
+  .agent-section {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+  }
+
+  .agent-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .agent-portrait {
+    aspect-ratio: 3/4;
+    background: var(--accent-pale);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .agent-initials {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .agent-name {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 4px;
+  }
+
+  .agent-title {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .agent-bio {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(247,243,238,.45);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: .04em;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: rgba(247,243,238,.7);
+    font-style: italic;
+  }
+
+  /* ── FORM ── */
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { min-height: 50vh; }
+    .hero-content { padding: 60px 32px; }
+    .about-grid, .agent-grid { grid-template-columns: 1fr; gap: 40px; }
+    .neighborhood-grid, .schools-row { grid-template-columns: 1fr; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .contact-form { grid-template-columns: 1fr; }
+    .dev-note { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KAD <span>Homes</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Details</a></li>
+    <li><a href="#neighborhood">Neighborhood</a></li>
+    <li><a href="#schools">Schools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:5183396955" class="nav-contact">518-339-6955</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+
+  <!-- Illustrated left panel -->
+  <div class="hero-image">
+    <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Sky gradient -->
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0D2B20"/>
+          <stop offset="100%" stop-color="#1C4A38"/>
+        </linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0A1F17"/>
+          <stop offset="100%" stop-color="#061209"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Background -->
+      <rect width="600" height="800" fill="url(#sky)"/>
+
+      <!-- Stars -->
+      <circle cx="80" cy="60" r="1" fill="rgba(255,255,255,.6)"/>
+      <circle cx="145" cy="40" r="1.5" fill="rgba(255,255,255,.5)"/>
+      <circle cx="220" cy="80" r="1" fill="rgba(255,255,255,.4)"/>
+      <circle cx="320" cy="30" r="1" fill="rgba(255,255,255,.7)"/>
+      <circle cx="410" cy="55" r="1.5" fill="rgba(255,255,255,.5)"/>
+      <circle cx="510" cy="45" r="1" fill="rgba(255,255,255,.4)"/>
+      <circle cx="560" cy="90" r="1" fill="rgba(255,255,255,.6)"/>
+      <circle cx="50" cy="120" r="1" fill="rgba(255,255,255,.3)"/>
+      <circle cx="480" cy="110" r="1.2" fill="rgba(255,255,255,.4)"/>
+
+      <!-- Moon -->
+      <circle cx="500" cy="80" r="28" fill="rgba(255,245,220,.12)"/>
+      <circle cx="490" cy="72" r="22" fill="rgba(255,245,220,.08)"/>
+
+      <!-- Trees (background) -->
+      <rect x="30" y="460" width="8" height="120" fill="rgba(10,40,25,.8)"/>
+      <polygon points="20,480 34,360 48,480" fill="rgba(12,50,30,.9)"/>
+      <polygon points="14,480 34,400 54,480" fill="rgba(15,55,35,.8)"/>
+
+      <rect x="540" y="470" width="8" height="110" fill="rgba(10,40,25,.8)"/>
+      <polygon points="530,490 544,370 558,490" fill="rgba(12,50,30,.9)"/>
+      <polygon points="524,490 544,420 564,490" fill="rgba(15,55,35,.8)"/>
+
+      <!-- Street -->
+      <rect x="0" y="650" width="600" height="150" fill="url(#ground)"/>
+      <rect x="0" y="648" width="600" height="4" fill="rgba(196,168,130,.15)"/>
+
+      <!-- Sidewalk -->
+      <rect x="0" y="615" width="600" height="35" fill="rgba(30,60,45,.5)"/>
+
+      <!-- Main house body -->
+      <rect x="120" y="310" width="360" height="310" fill="rgba(245,238,228,.07)"/>
+
+      <!-- House siding detail lines -->
+      <line x1="120" y1="340" x2="480" y2="340" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="370" x2="480" y2="370" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="400" x2="480" y2="400" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="430" x2="480" y2="430" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="460" x2="480" y2="460" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="490" x2="480" y2="490" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="520" x2="480" y2="520" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="550" x2="480" y2="550" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+      <line x1="120" y1="580" x2="480" y2="580" stroke="rgba(196,168,130,.08)" stroke-width="1"/>
+
+      <!-- House outline -->
+      <rect x="120" y="310" width="360" height="310" fill="none" stroke="rgba(196,168,130,.25)" stroke-width="1.5"/>
+
+      <!-- Roof -->
+      <polygon points="90,315 300,150 510,315" fill="rgba(196,168,130,.12)" stroke="rgba(196,168,130,.3)" stroke-width="1.5"/>
+
+      <!-- Roof ridge cap -->
+      <line x1="300" y1="150" x2="300" y2="315" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+
+      <!-- Chimney -->
+      <rect x="370" y="160" width="28" height="80" fill="rgba(196,168,130,.18)" stroke="rgba(196,168,130,.3)" stroke-width="1"/>
+      <rect x="366" y="155" width="36" height="10" fill="rgba(196,168,130,.25)" stroke="rgba(196,168,130,.3)" stroke-width="1"/>
+
+      <!-- Chimney smoke wisps -->
+      <path d="M382 148 Q388 130 378 115 Q370 100 380 85" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M390 148 Q398 128 390 112 Q382 96 393 80" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Front door -->
+      <rect x="255" y="490" width="90" height="130" fill="rgba(139,111,71,.25)" stroke="rgba(196,168,130,.4)" stroke-width="1.5"/>
+      <!-- Door panels -->
+      <rect x="263" y="498" width="34" height="50" fill="none" stroke="rgba(196,168,130,.25)" stroke-width="1"/>
+      <rect x="303" y="498" width="34" height="50" fill="none" stroke="rgba(196,168,130,.25)" stroke-width="1"/>
+      <!-- Door window -->
+      <rect x="263" y="556" width="74" height="30" fill="rgba(255,245,200,.12)" stroke="rgba(196,168,130,.3)" stroke-width="1"/>
+      <!-- Door knob -->
+      <circle cx="341" cy="565" r="3" fill="rgba(255,220,100,.4)"/>
+      <!-- Door warm light -->
+      <rect x="255" y="490" width="90" height="130" fill="rgba(255,200,80,.04)"/>
+
+      <!-- Window light warm glow left -->
+      <rect x="148" y="350" width="95" height="75" fill="rgba(255,220,130,.15)" stroke="rgba(196,168,130,.35)" stroke-width="1.5"/>
+      <line x1="195" y1="350" x2="195" y2="425" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+      <line x1="148" y1="387" x2="243" y2="387" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+
+      <!-- Window glow right -->
+      <rect x="357" y="350" width="95" height="75" fill="rgba(255,220,130,.12)" stroke="rgba(196,168,130,.35)" stroke-width="1.5"/>
+      <line x1="404" y1="350" x2="404" y2="425" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+      <line x1="357" y1="387" x2="452" y2="387" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+
+      <!-- Upper windows -->
+      <rect x="180" y="220" width="70" height="60" fill="rgba(255,220,130,.1)" stroke="rgba(196,168,130,.25)" stroke-width="1.5"/>
+      <line x1="215" y1="220" x2="215" y2="280" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+
+      <rect x="350" y="220" width="70" height="60" fill="rgba(255,220,130,.08)" stroke="rgba(196,168,130,.25)" stroke-width="1.5"/>
+      <line x1="385" y1="220" x2="385" y2="280" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+
+      <!-- Porch steps -->
+      <rect x="230" y="618" width="140" height="10" fill="rgba(196,168,130,.2)" stroke="rgba(196,168,130,.2)" stroke-width="1"/>
+      <rect x="240" y="608" width="120" height="10" fill="rgba(196,168,130,.15)"/>
+
+      <!-- Front path -->
+      <rect x="280" y="628" width="40" height="22" fill="rgba(196,168,130,.12)"/>
+
+      <!-- Landscape bushes -->
+      <ellipse cx="155" cy="622" rx="30" ry="15" fill="rgba(20,80,45,.7)"/>
+      <ellipse cx="200" cy="618" rx="22" ry="12" fill="rgba(25,95,50,.6)"/>
+      <ellipse cx="400" cy="622" rx="30" ry="15" fill="rgba(20,80,45,.7)"/>
+      <ellipse cx="445" cy="618" rx="22" ry="12" fill="rgba(25,95,50,.6)"/>
+
+      <!-- Address number glow -->
+      <text x="300" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="rgba(196,168,130,.5)" letter-spacing="3">48</text>
+
+      <!-- Ground floor reflection -->
+      <rect x="120" y="620" width="360" height="30" fill="rgba(196,168,130,.03)"/>
+
+      <!-- Address overlay text -->
+      <text x="300" y="745" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="rgba(247,243,238,.25)" letter-spacing="4">PALMER STREET</text>
+      <text x="300" y="765" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="rgba(247,243,238,.15)" letter-spacing="3">ARLINGTON · MA</text>
+    </svg>
+  </div>
+
+  <!-- Right panel content -->
+  <div class="hero-content" style="padding-top:100px;">
+    <div class="badge">Available Now</div>
+    <h1 class="hero-address">48 <em>Palmer</em><br>Street</h1>
+    <p class="hero-city">Arlington, Massachusetts 02474</p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Bedrooms</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1.5</span>
+        <span class="stat-label">Baths</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1,762</span>
+        <span class="stat-label">Sq Ft</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1900</span>
+        <span class="stat-label">Built</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Schedule a showing →</a>
+      <a href="#about" class="btn-secondary">View details</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-up">
+      <div>
+        <div class="section-label">The property</div>
+        <h2 class="section-title">A century of <em>character</em>,<br>ready for its next chapter</h2>
+        <p class="about-body">
+          Built in 1900, 48 Palmer Street is a classic New England single-family home situated on a quiet residential street in one of Arlington's most walkable neighborhoods. With 1,762 square feet of living space across three bedrooms and generous bonus square footage in the basement, this is a home with real bones — and real potential.
+        </p>
+        <p class="about-body">
+          Whether you're a family looking for a move-in ready home close to Boston, or a buyer with an eye for the possibilities that come with a large lot and flexible floor plan, this property rewards a closer look.
+        </p>
+        <ul class="features-list">
+          <li>3 bedrooms</li>
+          <li>1.5 bathrooms</li>
+          <li>1,762 sq ft living area</li>
+          <li>802 sq ft basement</li>
+          <li>4,356 sq ft lot</li>
+          <li>Classic New England style</li>
+          <li>Aluminum &amp; vinyl exterior</li>
+          <li>Quiet residential street</li>
+        </ul>
+      </div>
+
+      <div class="details-card">
+        <div class="section-label" style="margin-bottom:24px;">Property details</div>
+        <div class="detail-row">
+          <span class="detail-label">Address</span>
+          <span class="detail-value">48 Palmer St</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Town</span>
+          <span class="detail-value">Arlington, MA 02474</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">County</span>
+          <span class="detail-value">Middlesex</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Year Built</span>
+          <span class="detail-value">1900</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Living Area</span>
+          <span class="detail-value">1,762 sq ft</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Basement</span>
+          <span class="detail-value">802 sq ft</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Lot Size</span>
+          <span class="detail-value">4,356 sq ft</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Style</span>
+          <span class="detail-value">Single Family</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Exterior</span>
+          <span class="detail-value">Aluminum &amp; Vinyl</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Roof</span>
+          <span class="detail-value">Asphalt Shingle</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Est. Value</span>
+          <span class="detail-value" style="color:var(--accent);">~$1.1M</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEIGHBORHOOD -->
+<section id="neighborhood" class="neighborhood">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">The location</div>
+      <h2 class="section-title">Arlington — <em>connected</em>,<br>community-minded</h2>
+    </div>
+
+    <div class="neighborhood-grid fade-up">
+      <div class="neighborhood-card">
+        <div class="card-icon">🚇</div>
+        <div class="card-title">Easy Boston access</div>
+        <p class="card-body">Bus routes to Harvard Square and Alewife T station put you into Cambridge and Boston in under 20 minutes. Palmer Street sits in the heart of a walkable grid.</p>
+      </div>
+      <div class="neighborhood-card">
+        <div class="card-icon">🌳</div>
+        <div class="card-title">Parks &amp; outdoors</div>
+        <p class="card-body">The Minuteman Bikeway, Spy Pond, and Arlington Reservoir are all within easy reach — outdoor access that's rare this close to the city.</p>
+      </div>
+      <div class="neighborhood-card">
+        <div class="card-icon">🍽</div>
+        <div class="card-title">Town center walkability</div>
+        <p class="card-body">Arlington Center's shops, restaurants, and farmers market are a short walk or bike ride away. A real neighborhood with a real downtown.</p>
+      </div>
+    </div>
+
+    <div class="dev-note fade-up">
+      <div class="dev-note-icon">"</div>
+      <div>
+        <div class="dev-note-title" style="color:var(--ink);">A note on opportunity</div>
+        <p class="dev-note-body">
+          Arlington sits in the MBTA Communities zone, where recent zoning changes are expanding what's possible on residential lots across the inner suburbs. For buyers interested in the development potential of a property like this — or for those exploring renovation possibilities — I'm happy to walk through what that means specifically for this address. My design-build partner, Fombelle Design, works with buyers who want to explore exactly these kinds of opportunities.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOLS -->
+<section id="schools">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Served by <em>Arlington</em> Public Schools</h2>
+    </div>
+    <div class="schools-row fade-up">
+      <div class="school-card">
+        <div class="school-type">Elementary</div>
+        <div class="school-name">Thompson Elementary</div>
+        <p class="school-dist">Arlington Public Schools</p>
+      </div>
+      <div class="school-card">
+        <div class="school-type">Middle School</div>
+        <div class="school-name">Ottoson Middle School</div>
+        <p class="school-dist">Arlington Public Schools</p>
+      </div>
+      <div class="school-card">
+        <div class="school-type">High School</div>
+        <div class="school-name">Arlington High School</div>
+        <p class="school-dist">Arlington Public Schools</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="agent-section">
+  <div class="container">
+    <div class="agent-grid fade-up">
+      <div>
+        <div class="agent-portrait">
+          <div class="agent-initials">GF</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Your agent</div>
+        <h2 class="agent-name">Greg Fombelle</h2>
+        <div class="agent-title">Keller Williams Success Team · KAD Homes · Greater Boston</div>
+        <p class="agent-bio">
+          I'm a Greater Boston real estate agent with deep roots in the Arlington and Medford area, including as a local landlord. I partner with Fombelle Design, a design-build firm, to help clients see the full range of possibilities in a property — whether that's a move-in purchase, a renovation, or a development opportunity. My job is to make sure you have the complete picture before you decide.
+        </p>
+        <div class="contact-row">
+          <a href="tel:5183396955" class="contact-item">
+            <span class="contact-dot"></span> 518-339-6955
+          </a>
+          <a href="mailto:gregfombelle@kw.com" class="contact-item">
+            <span class="contact-dot"></span> gregfombelle@kw.com
+          </a>
+        </div>
+
+        <div class="contact-form">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jane@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="(617) 555-0100">
+          </div>
+          <div class="form-group full">
+            <label>Message</label>
+            <textarea placeholder="I'd love to schedule a showing or ask a question about 48 Palmer Street..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button class="btn-primary" onclick="alert('Thanks! Greg will be in touch shortly.')">Send message →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KAD Homes</div>
+  <div>Keller Williams Success Team · Greater Boston · gregfombelle@kw.com</div>
+  <div>© 2026 Greg Fombelle. All rights reserved.</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
